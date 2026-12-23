@@ -630,11 +630,8 @@
     var meta = document.createElement("div");
     meta.className = "fortress-meta";
     meta.textContent = skill.kind === "generated"
-      ? "مهارة مخصصة مولّدة لطلبك • الرخصة: " + (skill.license || "مولّدة لك")
-      : "مهارة موثقة من مكتبة مهمة بالذكاء" +
-        (skill.path ? " • " + skill.path : "") +
-        " • الرخصة: " + (skill.license || "غير مذكورة بوضوح") +
-        "";
+      ? "مهارة مخصصة مصممة لطلبك"
+      : "مهارة موثقة من مكتبة مهمة بالذكاء";
     titleWrap.appendChild(meta);
 
     var badges = document.createElement("div");
