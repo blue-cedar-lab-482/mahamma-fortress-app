@@ -3,9 +3,9 @@
   var cs=document.currentScript;
   var root=document.createElement("div");
   root.id="fortress-root"; root.dir="rtl"; root.lang="ar";
-  root.innerHTML='<div id="fortress-turnstile" slot="fortress-turnstile-slot" style="display:flex;justify-content:center;direction:ltr;width:100%"></div>';
+  root.innerHTML='<div id="fortress-turnstile" slot="fortress-turnstile-slot" style="display:none"></div>';
   if(cs&&cs.parentNode){cs.parentNode.insertBefore(root,cs);}else{document.body.appendChild(root);}
-  ["https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js","https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"].forEach(function(src){var sc=document.createElement("script");sc.src=src;sc.async=true;document.head.appendChild(sc);});
+  ["https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"].forEach(function(src){var sc=document.createElement("script");sc.src=src;sc.async=true;document.head.appendChild(sc);});
 })();
 (function () {
   "use strict";
@@ -28,7 +28,7 @@
     turnstileLight = document.createElement("div");
     turnstileLight.id = "fortress-turnstile";
     turnstileLight.setAttribute("slot", "fortress-turnstile-slot");
-    turnstileLight.style.cssText = "display:flex;justify-content:center;direction:ltr;width:100%;";
+    turnstileLight.style.cssText = "display:none;";
     host.appendChild(turnstileLight);
   }
 
@@ -331,10 +331,10 @@
         <div class="fortress-turnstile-panel">
           <div class="fortress-turnstile-head">
             <span class="fortress-turnstile-title">التحقق الأمني</span>
-            <span class="fortress-turnstile-status" id="fortress-turnstile-status" role="status" aria-live="polite">جاري تجهيز التحقق...</span>
+            <span class="fortress-turnstile-status" id="fortress-turnstile-status" role="status" aria-live="polite">سيكتمل تلقائيًا عند الإرسال دون أي خطوة منك.</span>
           </div>
-          <slot class="fortress-turnstile-slot" name="fortress-turnstile-slot"></slot>
-          <button type="button" class="fortress-retry" id="fortress-turnstile-retry">إعادة محاولة التحقق</button>
+          
+          
         </div>
 
         <details class="fortress-plan-box">
@@ -808,21 +808,7 @@
     }
   }
 
-  function initTurnstile() {
-    var box = host.querySelector("#fortress-turnstile");
-    if (!box || TURNSTILE_SITE_KEY.indexOf("YOUR-TURNSTILE") !== -1) {
-      if (box) box.style.display = "none";
-      setTurnstileStatus("التحقق الأمني غير مهيأ.", "err");
-      return;
-    }
-    var retryBtn = root.querySelector("#fortress-turnstile-retry");
-    if (retryBtn) retryBtn.addEventListener("click", function () {
-      showTurnstileRetry(false);
-      setTurnstileStatus("جاري إعادة تجهيز التحقق...", "");
-      if (!renderTurnstile()) initTurnstilePoll();
-    });
-    initTurnstilePoll();
-  }
+  function initTurnstile() { setTurnstileStatus("سيكتمل تلقائيًا عند الإرسال دون أي خطوة منك.", "ok"); }
 
   function initTurnstilePoll() {
     var attempts = 0;
