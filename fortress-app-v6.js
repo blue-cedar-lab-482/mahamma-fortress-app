@@ -106,7 +106,7 @@
         box-shadow:0 12px 26px rgba(0,0,0,.45), inset 0 2px 3px rgba(255,255,255,.35), inset 0 -8px 14px rgba(0,0,0,.28);
         transition:transform .2s ease, box-shadow .2s ease; }
       .fortress-tools .fortress-chip:hover .fortress-orb{ transform:translateY(-3px) scale(1.04); }
-      .fortress-tools .fortress-chip[aria-pressed="true"]{ background:rgba(53,184,176,.10); border-color:rgba(127,224,216,.55); }
+      .fortress-tools .fortress-chip[aria-pressed="true"]{ background:transparent; border-color:transparent; box-shadow:none; }
       .fortress-tools .fortress-chip[aria-pressed="true"] .fortress-orb{ transform:scale(1.08); box-shadow:0 0 0 3px rgba(127,224,216,.65), 0 16px 32px rgba(0,0,0,.5); }
       .orb-claude{ background:radial-gradient(circle at 32% 28%,#ffb38a,#d97757 55%,#9a4a2e); }
       .orb-chatgpt{ background:radial-gradient(circle at 32% 28%,#7fe0d8,#10a37f 55%,#075e4a); }
