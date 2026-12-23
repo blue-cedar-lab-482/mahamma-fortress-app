@@ -306,7 +306,7 @@
         <div class="fortress-toprow">
           <span class="fortress-badge"><i></i> استوديو المهارات</span>
           <span class="fortress-quota-pill" title="البحث في المكتبة المحفوظة مجاني وغير محدود؛ الحصة للتوليد والمختبر والتحسين فقط">
-            <span id="fortress-quota-text">جاري قراءة حصتك...</span>
+            <span id="fortress-quota-text">حصتك جاهزة</span>
             <span class="fortress-quota-meter" aria-hidden="true"><span class="fortress-quota-fill" id="fortress-quota-fill" style="display:block"></span></span>
           </span>
         </div>
