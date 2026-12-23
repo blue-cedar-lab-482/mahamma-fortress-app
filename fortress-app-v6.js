@@ -480,12 +480,6 @@
       return;
     }
 
-    if (TURNSTILE_SITE_KEY.indexOf("YOUR-TURNSTILE") === -1 && !state.turnstileToken) {
-      showError("التحقق الأمني لم يكتمل بعد. انتظر لحظة، وإن ظهر مربع التحقق أكمله، ثم اضغط الزر مرة أخرى. وإن استمرت المشكلة استخدم زر إعادة محاولة التحقق.");
-      var panel = root.querySelector(".fortress-turnstile-panel");
-      if (panel) panel.scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
-    }
 
     if (WORKER_BASE_URL.indexOf("YOUR-WORKER") !== -1) {
       showError("الأداة جاهزة في الشكل، لكن رابط الخادم لم يُربط بعد. ضع رابط Cloudflare Worker في إعدادات الأداة أولًا.");
@@ -517,7 +511,7 @@
       var response = await fetch(WORKER_BASE_URL.replace(/\/+$/, "") + "/search", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.assign({ query: query, tool: state.tool, mode: state.mode }, securityPayload())),
+        body: JSON.stringify(Object.assign({ query: query, tool: state.tool, mode: state.mode }, await securityPayload())),
         signal: controller.signal
       });
 
@@ -720,15 +714,34 @@
 
 
 
-  function securityPayload() {
+  async function solveProofOfWork() {
+    var res = await fetch(WORKER_BASE_URL.replace(/\/+$/, "") + "/challenge");
+    var ch = await res.json();
+    if (!ch || !ch.ok) throw new Error("challenge");
+    var enc = new TextEncoder();
+    for (var counter = 0; counter < 5000000; counter++) {
+      var digest = await crypto.subtle.digest("SHA-256", enc.encode(ch.nonce + ":" + counter));
+      var bytes = new Uint8Array(digest); var bits = 0;
+      for (var i = 0; i < bytes.length; i++) { if (bytes[i] === 0) { bits += 8; continue; } bits += Math.clz32(bytes[i]) - 24; break; }
+      if (bits >= ch.difficulty) return { nonce: ch.nonce, expires: ch.expires, signature: ch.signature, counter: counter };
+    }
+    throw new Error("pow");
+  }
+  async function securityPayload() {
     var honeypot = root.querySelector("#fortress-company-website");
     var planToken = "";
     try { planToken = localStorage.getItem("fortress-plan-token") || ""; } catch (e) {}
-    return {
+    var payload = {
       company_website: honeypot ? honeypot.value : "",
       turnstileToken: state.turnstileToken || "",
       planToken: planToken
     };
+    if (!payload.turnstileToken) {
+      setTurnstileStatus("جاري إكمال التحقق الأمني تلقائيًا...", "");
+      payload.pow = await solveProofOfWork();
+      setTurnstileStatus("اكتمل التحقق الأمني.", "ok");
+    }
+    return payload;
   }
 
   function setTurnstileStatus(text, kind) {
@@ -778,7 +791,7 @@
         },
         "error-callback": function () {
           state.turnstileToken = "";
-          setTurnstileStatus("تعذر إكمال التحقق الأمني. تحقق من اتصالك ثم أعد المحاولة.", "err");
+          setTurnstileStatus("سيكتمل التحقق الأمني تلقائيًا عند الإرسال.", ""); showTurnstileRetry(false);
           showTurnstileRetry(true);
         },
         "timeout-callback": function () {
@@ -1006,7 +1019,7 @@
         var response = await fetch(apiUrl("/test-skill"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(Object.assign({ id: skill.id || "", skillContent: skill.content || "", input: value, tool: state.tool }, securityPayload()))
+          body: JSON.stringify(Object.assign({ id: skill.id || "", skillContent: skill.content || "", input: value, tool: state.tool }, await securityPayload()))
         });
         var data = await response.json().catch(function () { return null; });
         if (!response.ok || !data || !data.ok) throw new Error((data && data.error) || "تعذر تشغيل المهارة الآن.");
@@ -1052,7 +1065,7 @@
               tool: state.tool,
               query: state.lastQuery || skill.titleAr || "",
               titleAr: skill.titleAr || ""
-            }, securityPayload()))
+            }, await securityPayload()))
           });
           var data = await response.json().catch(function () { return null; });
           if (!response.ok || !data || !data.ok || !data.skills || !data.skills[0]) {
@@ -1162,7 +1175,7 @@
         var response = await fetch(WORKER_BASE_URL.replace(/\/+$/, "") + "/feedback", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(Object.assign({ id: skill.id, vote: vote }, securityPayload()))
+          body: JSON.stringify(Object.assign({ id: skill.id, vote: vote }, await securityPayload()))
         });
         var data = await response.json().catch(function () { return null; });
         if (!response.ok || !data || !data.ok) {
