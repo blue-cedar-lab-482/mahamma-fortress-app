@@ -366,6 +366,18 @@
         <div class="fortress-status" id="fortress-status" role="status" aria-live="polite"></div>
         <div id="fortress-output" aria-live="polite"></div>
 
+        
+        <details class="fortress-plan-box" id="fortress-support-box">
+          <summary>اسأل مساعد الدعم</summary>
+          <input type="text" id="fortress-support-input" maxlength="800" placeholder="سؤالك عن الأداة أو المهارة…">
+          <button type="button" id="fortress-support-send">اسأل</button>
+          <p id="fortress-support-answer" role="status" aria-live="polite"></p>
+        </details>
+        <details class="fortress-plan-box" id="fortress-invite-box">
+          <summary>ادعُ صديقًا واكسب نقاط ذكاء</summary>
+          <p id="fortress-invite-text">هدية الدعوة: باقتك مضروبة في 7 لك ولصديقك، تتفعل بعد 48 ساعة، والكود صالح 72 ساعة ولحد 30 صديقًا. نقاط الهدية لا تنتهي.</p>
+          <button type="button" id="fortress-invite-copy">انسخ رابط الدعوة</button>
+        </details>
         <div class="fortress-trending" id="fortress-trending">
           <div class="fortress-trending-head">
             <h3>الأشهر الآن</h3>
@@ -484,6 +496,22 @@
 
   loadTrending();
   loadQuota();
+  (function(){
+    var supBtn=root.querySelector("#fortress-support-send");
+    if(supBtn) supBtn.addEventListener("click", async function(){
+      var inp=root.querySelector("#fortress-support-input"), out=root.querySelector("#fortress-support-answer");
+      var msg=(inp.value||"").trim(); if(!msg) return; out.textContent="جارٍ التفكير…";
+      try{ var sec=await securityPayload(); var r=await fetch(apiUrl("/support"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({message:msg},sec))}); var d=await r.json(); out.textContent=d.answer||d.error||"تعذر الرد الآن."; }catch(e){ out.textContent="تعذر الرد الآن، حاول بعد قليل."; }
+    });
+    var invBtn=root.querySelector("#fortress-invite-copy");
+    if(invBtn) invBtn.addEventListener("click", function(){
+      var code=localStorage.getItem("fortress-invite-code");
+      if(!code){ code="MAH-"+Math.random().toString(36).slice(2,8).toUpperCase(); localStorage.setItem("fortress-invite-code",code); }
+      var link=location.origin+location.pathname+"?invite="+code;
+      if(navigator.clipboard) navigator.clipboard.writeText(link);
+      invBtn.textContent="تم نسخ رابط الدعوة";
+    });
+  })();
   initTurnstile();
   initPlanBox();
   submitEl.addEventListener("click", run);
@@ -967,7 +995,7 @@
     var right = document.createElement("span");
     right.textContent =
       (quality.words || 0).toLocaleString("ar-EG") + " كلمة • " +
-      (quality.tokenEstimate || 0).toLocaleString("ar-EG") + " توكن تقريبًا";
+      (quality.tokenEstimate || 0).toLocaleString("ar-EG") + " نقطة ذكاء تقريبًا";
     top.appendChild(left);
     top.appendChild(right);
     box.appendChild(top);
@@ -1056,7 +1084,7 @@
     [
       ["strict", "اجعلها أكثر صرامة ودقة"],
       ["examples", "أضف أمثلة توضيحية"],
-      ["compact", "اختصرها لتوفير التوكنز"],
+      ["compact", "اختصرها لتوفير نقاط الذكاء"],
       ["translate", "ترجم التعليمات للإنجليزية الاحترافية"]
     ].forEach(function (item) {
       var btn = document.createElement("button");
