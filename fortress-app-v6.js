@@ -100,7 +100,26 @@
       .fortress-quick button:hover{ border-color:var(--teal); background:rgba(53,184,176,.12); transform:translateY(-1px); }
       .fortress-seg{ display:grid; gap:6px; padding:6px; border-radius:16px;
         background:rgba(4,20,28,.66); border:1px solid rgba(255,255,255,.10); }
-      .fortress-tools{ grid-template-columns:repeat(4,1fr); }
+      .fortress-tools{ grid-template-columns:repeat(4,1fr); background:transparent; border:0; padding:4px 0; gap:10px; }
+      .fortress-tools .fortress-chip{ display:flex; flex-direction:column; align-items:center; gap:8px; padding:10px 4px; border-radius:18px; }
+      .fortress-orb{ width:58px; height:58px; border-radius:50%; display:grid; place-items:center; font-size:24px; font-weight:900; color:#fff;
+        box-shadow:0 12px 26px rgba(0,0,0,.45), inset 0 2px 3px rgba(255,255,255,.35), inset 0 -8px 14px rgba(0,0,0,.28);
+        transition:transform .2s ease, box-shadow .2s ease; }
+      .fortress-tools .fortress-chip:hover .fortress-orb{ transform:translateY(-3px) scale(1.04); }
+      .fortress-tools .fortress-chip[aria-pressed="true"]{ background:rgba(53,184,176,.10); border-color:rgba(127,224,216,.55); }
+      .fortress-tools .fortress-chip[aria-pressed="true"] .fortress-orb{ transform:scale(1.08); box-shadow:0 0 0 3px rgba(127,224,216,.65), 0 16px 32px rgba(0,0,0,.5); }
+      .orb-claude{ background:radial-gradient(circle at 32% 28%,#ffb38a,#d97757 55%,#9a4a2e); }
+      .orb-chatgpt{ background:radial-gradient(circle at 32% 28%,#7fe0d8,#10a37f 55%,#075e4a); }
+      .orb-gemini{ background:radial-gradient(circle at 32% 28%,#a8c7fa,#4796e3 45%,#9177c7); }
+      .orb-cursor{ background:radial-gradient(circle at 32% 28%,#e8e8e8,#8a8f98 55%,#3a3f47); }
+      .fortress-progress{ margin-top:14px; }
+      .fortress-progress-bar{ height:10px; border-radius:999px; background:rgba(255,255,255,.10); overflow:hidden; }
+      .fortress-progress-fill{ height:100%; width:4%; border-radius:999px; background:linear-gradient(90deg,#35b8b0,#7fe0d8,#ef8f2e); transition:width .8s ease; }
+      .fortress-progress-meta{ display:flex; justify-content:space-between; margin-top:8px; font-size:13px; color:#9fc6c9; font-weight:800; }
+      .fortress-step-list{ margin:12px 0 0; padding:0; list-style:none; }
+      .fortress-step-list li{ padding:6px 0; color:#7fa3a8; font-weight:700; }
+      .fortress-step-list li.active{ color:#fff; }
+      .fortress-step-list li.done{ color:#7fe0d8; }
       .fortress-modes{ grid-template-columns:repeat(3,1fr); }
       .fortress-chip{
         border:1px solid transparent; background:transparent; color:var(--muted);
@@ -394,9 +413,9 @@
     ["generate", "توليد مخصص"]
   ];
   var modeHints = {
-    auto: "الوضع الذكي: مكتبة المجتمع أولًا مجانًا، ثم بحث حقيقي، ولا يولّد جديدًا إلا عند الحاجة.",
-    search: "بحث فقط: مهارات موجودة في المكتبة أو GitHub، دون توليد جديد ودون خصم حصة.",
-    generate: "توليد مخصص: مهارة جديدة تُصمم لطلبك وتُراجع ذاتيًا، وتخصم من حصتك."
+    auto: "الوضع الذكي: نختار لك الأنسب لطلبك تلقائيًا.",
+    search: "بحث فقط: مهارات جاهزة من مكتبتنا، دون خصم من حصتك.",
+    generate: "توليد مخصص: مهارة جديدة مصممة لطلبك تحديدًا."
   };
 
   var examples = [
@@ -412,7 +431,16 @@
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "fortress-chip";
-      btn.textContent = item[1];
+      if (key === "tool") {
+        var orb = document.createElement("span");
+        orb.className = "fortress-orb orb-" + item[0];
+        orb.textContent = item[1].charAt(0);
+        var label = document.createElement("span");
+        label.textContent = item[1];
+        btn.appendChild(orb); btn.appendChild(label);
+      } else {
+        btn.textContent = item[1];
+      }
       btn.dataset.value = item[0];
       btn.setAttribute("aria-pressed", state[key] === item[0] ? "true" : "false");
       btn.addEventListener("click", function () {
@@ -482,7 +510,7 @@
 
 
     if (WORKER_BASE_URL.indexOf("YOUR-WORKER") !== -1) {
-      showError("الأداة جاهزة في الشكل، لكن رابط الخادم لم يُربط بعد. ضع رابط Cloudflare Worker في إعدادات الأداة أولًا.");
+      showError("الأداة غير متاحة مؤقتًا. حاول بعد قليل.");
       return;
     }
 
@@ -491,18 +519,22 @@
     submitEl.disabled = true;
     submitEl.textContent = "جاري تجهيز مهارتك...";
 
-    var steps = [
-      "جاري البحث في ذاكرة الخبرة...",
-      "جاري فهم طلبك وجلب أفضل الأمثلة الذهبية...",
-      "جاري البحث أو صياغة ومراجعة المهارة..."
-    ];
-    var stepIndex = 0;
-    showStatus(steps[0]);
-
-    var timer = setInterval(function () {
-      stepIndex = Math.min(stepIndex + 1, steps.length - 1);
-      showStatus(steps[stepIndex]);
-    }, 2600);
+    var steps = ["فهم طلبك", "البحث في المكتبة", "مقارنة الأنسب لك", "مراجعة الجودة", "تجهيز النتيجة"];
+    var startedAt = Date.now();
+    function renderProgress() {
+      var elapsed = Math.floor((Date.now() - startedAt) / 1000);
+      var idx = Math.min(Math.floor(elapsed / 6), steps.length - 1);
+      var pct = Math.min(8 + elapsed * 3, 92);
+      statusEl.className = "fortress-status show";
+      statusEl.innerHTML = "<div>بنجهز مهارتك الآن…</div>" +
+        '<div class="fortress-progress"><div class="fortress-progress-bar"><div class="fortress-progress-fill" style="width:' + pct + '%"></div></div>' +
+        '<div class="fortress-progress-meta"><span>' + steps[idx] + '…</span><span>' + elapsed + ' ثانية</span></div></div>' +
+        '<ul class="fortress-step-list">' + steps.map(function (st, i) {
+          return '<li class="' + (i < idx ? "done" : i === idx ? "active" : "") + '">' + (i < idx ? "✓ " : i === idx ? "◉ " : "○ ") + st + "</li>";
+        }).join("") + "</ul>";
+    }
+    renderProgress();
+    var timer = setInterval(renderProgress, 1000);
 
     try {
       var controller = new AbortController();
@@ -599,17 +631,17 @@
     meta.className = "fortress-meta";
     meta.textContent = skill.kind === "generated"
       ? "مهارة مخصصة مولّدة لطلبك • الرخصة: " + (skill.license || "مولّدة لك")
-      : "المصدر: " + (skill.repo || "GitHub") +
+      : "مهارة موثقة من مكتبة مهمة بالذكاء" +
         (skill.path ? " • " + skill.path : "") +
         " • الرخصة: " + (skill.license || "غير مذكورة بوضوح") +
-        (skill.stars ? " • نجوم المستودع: " + Number(skill.stars).toLocaleString("ar-EG") : "");
+        "";
     titleWrap.appendChild(meta);
 
     var badges = document.createElement("div");
     badges.className = "fortress-badges";
     var kindBadge = document.createElement("span");
     kindBadge.className = "fortress-badge-soft";
-    kindBadge.textContent = skill.kind === "memory" ? "من ذاكرة الخبرة" : skill.kind === "github" ? "مهارة حقيقية من GitHub" : "مهارة مخصصة جديدة";
+    kindBadge.textContent = skill.kind === "memory" ? "من ذاكرة الخبرة" : skill.kind === "github" ? "مهارة موثقة" : "مهارة مخصصة جديدة";
     badges.appendChild(kindBadge);
     if (skill.isGolden) {
       var goldBadge = document.createElement("span");
@@ -705,7 +737,7 @@
       source.href = skill.url;
       source.target = "_blank";
       source.rel = "noopener noreferrer";
-      source.textContent = "فتح المصدر الأصلي على GitHub";
+      source.textContent = "عرض المهارة";
       card.appendChild(source);
     }
 
