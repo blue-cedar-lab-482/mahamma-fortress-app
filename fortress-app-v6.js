@@ -91,7 +91,7 @@
         min-height:30px; cursor:pointer; display:none; }
       .fortress-clear.show{ display:inline-block; }
       .fortress-clear:hover{ color:#fff; border-color:var(--orange); }
-      .fortress-quick{ display:flex; flex-wrap:wrap; gap:8px; }
+      .fortress-quick{ display:flex; flex-wrap:nowrap; gap:8px; overflow-x:auto; padding:4px 2px 8px; scrollbar-width:none; } .fortress-quick::-webkit-scrollbar{display:none} .fortress-quick button{flex:0 0 auto}
       .fortress-quick button{
         border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.05); color:#cfe8e6;
         padding:9px 14px; border-radius:999px; font:inherit; font-weight:700; font-size:14px; min-height:44px; cursor:pointer;
@@ -135,8 +135,7 @@
       button{ font:inherit; }
       button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible{
         outline:3px solid rgba(239,143,46,.85); outline-offset:2px; }
-      .fortress-turnstile-panel{ margin:18px 0 0; padding:14px 16px; border-radius:16px;
-        background:var(--panel); border:1px dashed rgba(53,184,176,.35); }
+      .fortress-turnstile-panel{ margin:10px 0 0; padding:0; background:transparent; border:0; text-align:center; }
       .fortress-turnstile-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
       .fortress-turnstile-title{ font-weight:900; color:#fff; font-size:14.5px; }
       .fortress-turnstile-status{ color:var(--muted); font-size:13px; font-weight:700; line-height:1.7; }
@@ -292,8 +291,8 @@
         .fortress-result{ padding:16px; }
         .fortress-result-top{ display:block; }
         .fortress-match{ display:inline-block; margin-top:6px; }
-        .fortress-tools{ grid-template-columns:repeat(2,1fr); }
-        .fortress-modes{ grid-template-columns:1fr; }
+        .fortress-tools{ grid-template-columns:repeat(4,1fr); gap:4px; } .fortress-orb{ width:48px; height:48px; font-size:20px; }
+        .fortress-modes{ grid-template-columns:repeat(3,1fr); }
         .fortress-journey{ flex-direction:column; }
         .fortress-journey li{ padding:9px 12px; }
         .fortress-quota-pill{ width:100%; justify-content:space-between; }
@@ -312,32 +311,28 @@
           </span>
         </div>
 
-        <p class="fortress-lead">اكتب حاجتك بالعربية، واحصل على <em>مهارة جاهزة ومراجعة</em> لأداتك.</p>
-        <p class="fortress-sub">نبحث أولًا في مكتبة مهارات مقيّمة من المجتمع، ثم في مهارات حقيقية، أو ننشئ مهارة جديدة ونراجعها قبل أن تصلك.</p>
+        <p class="fortress-lead">أي مهارة تحتاجها؟ <em>اكتبها بالعربية</em> وخدها جاهزة.</p>
+        
 
-        <ol class="fortress-journey" aria-label="كيف يعمل الاستوديو">
-          <li><b>1</b><span>اكتب<small>طلبك بعربية بسيطة أو عامية</small></span></li>
-          <li><b>2</b><span>راجع<small>ناقد ذاتي يفحص ويصلح قبل العرض</small></span></li>
-          <li><b>3</b><span>صدّر<small>نسخ أو ملف SKILL.md أو حزمة ZIP</small></span></li>
-        </ol>
+        
 
-        <label for="fortress-query">ما المهارة التي تحتاجها؟</label>
+        
         <div class="fortress-field">
           <textarea id="fortress-query" maxlength="300"
-            placeholder="مثال: عايز مهارة تكتبلي مقالات سيو بدون حشو، بعناوين واضحة وروابط داخلية"></textarea>
+            placeholder="مثال: مهارة تكتب مقالات بدون حشو…"></textarea>
           <div class="fortress-field-meta">
             <span><span id="fortress-char-count">0</span> / 300</span>
             <button type="button" class="fortress-clear" id="fortress-clear">مسح</button>
           </div>
         </div>
 
-        <label>أمثلة سريعة</label>
+        
         <div class="fortress-quick" id="fortress-quick"></div>
 
-        <label>الأداة التي ستستخدمها</label>
+        
         <div class="fortress-seg fortress-tools" id="fortress-tools" role="group" aria-label="اختر الأداة"></div>
 
-        <label>طريقة العمل</label>
+        
         <div class="fortress-seg fortress-modes" id="fortress-modes" role="group" aria-label="اختر طريقة العمل"></div>
         <p class="fortress-mode-hint" id="fortress-mode-hint">الوضع الذكي: مكتبة المجتمع أولًا مجانًا، ثم بحث حقيقي، ولا يولّد جديدًا إلا عند الحاجة.</p>
 
@@ -349,8 +344,8 @@
 
         <div class="fortress-turnstile-panel">
           <div class="fortress-turnstile-head">
-            <span class="fortress-turnstile-title">التحقق الأمني</span>
-            <span class="fortress-turnstile-status" id="fortress-turnstile-status" role="status" aria-live="polite">سيكتمل تلقائيًا عند الإرسال دون أي خطوة منك.</span>
+            
+            <span class="fortress-turnstile-status" id="fortress-turnstile-status" role="status" aria-live="polite">🔒 آمن وتلقائي</span>
           </div>
           
           
@@ -364,17 +359,17 @@
         </details>
 
         <button class="fortress-submit" id="fortress-submit" type="button">
-          ابحث عن المهارة أو أنشئها لي
+          جهّز مهارتي
         </button>
-        <p class="fortress-submit-hint">يمكنك الإرسال أيضًا بـ Ctrl + Enter من داخل حقل الكتابة</p>
+        
 
         <div class="fortress-status" id="fortress-status" role="status" aria-live="polite"></div>
         <div id="fortress-output" aria-live="polite"></div>
 
         <div class="fortress-trending" id="fortress-trending">
           <div class="fortress-trending-head">
-            <h3>أشهر مهارات المجتمع</h3>
-            <span>من مكتبة الخبرة</span>
+            <h3>الأشهر الآن</h3>
+            
           </div>
           <div class="fortress-trending-grid" id="fortress-trending-grid">
             <div class="fortress-skeleton"></div>
@@ -569,7 +564,7 @@
       loadQuota();
       state.busy = false;
       submitEl.disabled = false;
-      submitEl.textContent = "ابحث عن المهارة أو أنشئها لي";
+      submitEl.textContent = "جهّز مهارتي";
     }
   }
 
@@ -606,7 +601,9 @@
       outputEl.appendChild(notice);
     }
 
-    (data.skills || []).forEach(function (skill, index) {
+    var visible = (data.skills || []).filter(function (sk) { return !sk.quality || sk.quality.score >= 60; });
+    if (!visible.length) visible = (data.skills || []).slice(0, 1);
+    visible.forEach(function (skill, index) {
       outputEl.appendChild(renderSkill(skill, index));
     });
 
@@ -837,7 +834,7 @@
     }
   }
 
-  function initTurnstile() { setTurnstileStatus("سيكتمل تلقائيًا عند الإرسال دون أي خطوة منك.", "ok"); }
+  function initTurnstile() { setTurnstileStatus("🔒 آمن وتلقائي", "ok"); }
 
   function initTurnstilePoll() {
     var attempts = 0;
