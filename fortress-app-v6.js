@@ -148,6 +148,11 @@
         font-weight:900; min-height:48px; cursor:pointer; }
       .fortress-retry.show{ display:block; }
       .fortress-retry:hover{ background:rgba(239,143,46,.22); color:#fff; }
+      
+      .fortress-chat{display:flex;flex-direction:column;gap:10px;margin:14px 0;max-height:320px;overflow:auto;padding:4px}
+      .fortress-msg{max-width:88%;padding:12px 16px;border-radius:18px;line-height:1.8;font-size:15px}
+      .fortress-msg-ai{align-self:flex-start;background:rgba(53,184,176,.14);border:1px solid rgba(53,184,176,.35);border-bottom-left-radius:6px}
+      .fortress-msg-user{align-self:flex-end;background:rgba(239,143,46,.18);border:1px solid rgba(239,143,46,.4);border-bottom-right-radius:6px}
       .fortress-plan-box{ margin:12px 0 0; padding:12px 16px; border-radius:16px;
         background:var(--panel); border:1px solid rgba(255,255,255,.09); }
       .fortress-plan-box summary{ cursor:pointer; font-weight:900; color:#cfe8e6; min-height:32px; }
@@ -318,6 +323,9 @@
 
         
         <div class="fortress-field">
+                  <div class="fortress-chat" id="fortress-chat" aria-live="polite">
+          <div class="fortress-msg fortress-msg-ai">أهلًا بك. أنا متخصص في بناء المهارات فقط، وأتقنها. اكتب حاجتك بالعربية وسأجهزها لك جاهزة للنسخ والتحميل.</div>
+        </div>
           <textarea id="fortress-query" maxlength="300"
             placeholder="مثال: مهارة تكتب مقالات بدون حشو…"></textarea>
           <div class="fortress-field-meta">
@@ -514,7 +522,11 @@
   })();
   initTurnstile();
   initPlanBox();
-  submitEl.addEventListener("click", run);
+  submitEl.addEventListener("click", function(){
+    var chatEl=root.querySelector("#fortress-chat");
+    if(chatEl && queryEl.value.trim()){ var b=document.createElement("div"); b.className="fortress-msg fortress-msg-user"; b.textContent=queryEl.value.trim(); chatEl.appendChild(b); chatEl.scrollTop=chatEl.scrollHeight; }
+    run();
+  });
   queryEl.addEventListener("keydown", function (event) {
     if ((event.ctrlKey || event.metaKey) && event.key === "Enter") run();
   });
