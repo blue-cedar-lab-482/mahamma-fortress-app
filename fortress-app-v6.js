@@ -153,6 +153,7 @@
       .fortress-msg{max-width:88%;padding:12px 16px;border-radius:18px;line-height:1.8;font-size:15px}
       .fortress-msg-ai{align-self:flex-start;background:rgba(53,184,176,.14);border:1px solid rgba(53,184,176,.35);border-bottom-left-radius:6px}
       .fortress-msg-user{align-self:flex-end;background:rgba(239,143,46,.18);border:1px solid rgba(239,143,46,.4);border-bottom-right-radius:6px}
+            .fortress-chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.fortress-chips button{border:1px solid rgba(53,184,176,.45);background:rgba(53,184,176,.12);color:inherit;border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit}
       .fortress-plan-box{ margin:12px 0 0; padding:12px 16px; border-radius:16px;
         background:var(--panel); border:1px solid rgba(255,255,255,.09); }
       .fortress-plan-box summary{ cursor:pointer; font-weight:900; color:#cfe8e6; min-height:32px; }
@@ -325,6 +326,12 @@
         <div class="fortress-field">
                   <div class="fortress-chat" id="fortress-chat" aria-live="polite">
           <div class="fortress-msg fortress-msg-ai">أهلًا بك. أنا متخصص في بناء المهارات فقط، وأتقنها. اكتب حاجتك بالعربية وسأجهزها لك جاهزة للنسخ والتحميل.</div>
+        </div>
+                  <div class="fortress-chips" id="fortress-chips">
+          <button type="button" data-q="مهارة لكتابة سكريبت فيديو قصير">سكريبت فيديو</button>
+          <button type="button" data-q="مهارة لكتابة مقالات بدون حشو">مقالات بدون حشو</button>
+          <button type="button" data-q="مهارة لتنظيم رحلة بميزانية محدودة">تنظيم رحلة</button>
+          <button type="button" data-q="مهارة لتسويق منتج على السوشيال">تسويق منتج</button>
         </div>
           <textarea id="fortress-query" maxlength="300"
             placeholder="مثال: مهارة تكتب مقالات بدون حشو…"></textarea>
@@ -522,9 +529,10 @@
   })();
   initTurnstile();
   initPlanBox();
+  root.querySelectorAll("#fortress-chips button").forEach(function(ch){ ch.addEventListener("click", function(){ queryEl.value=ch.getAttribute("data-q"); syncQueryMeta(); queryEl.focus(); }); });
   submitEl.addEventListener("click", function(){
     var chatEl=root.querySelector("#fortress-chat");
-    if(chatEl && queryEl.value.trim()){ var b=document.createElement("div"); b.className="fortress-msg fortress-msg-user"; b.textContent=queryEl.value.trim(); chatEl.appendChild(b); chatEl.scrollTop=chatEl.scrollHeight; }
+    if(chatEl && queryEl.value.trim()){ var b=document.createElement("div"); b.className="fortress-msg fortress-msg-user"; b.textContent=queryEl.value.trim(); chatEl.appendChild(b); var t=document.createElement("div"); t.className="fortress-msg fortress-msg-ai"; t.id="fortress-typing"; t.textContent="بيفكر وبيجهز مهارتك…"; chatEl.appendChild(t); chatEl.scrollTop=chatEl.scrollHeight; try{localStorage.setItem("fortress-last-query",queryEl.value.trim());}catch(e){} }
     run();
   });
   queryEl.addEventListener("keydown", function (event) {
