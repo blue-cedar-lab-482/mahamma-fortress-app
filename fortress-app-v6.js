@@ -328,7 +328,7 @@
         
         <div class="fortress-field">
                   <div class="fortress-chat" id="fortress-chat" aria-live="polite">
-          <div class="fortress-msg fortress-msg-ai">أهلًا بك. أنا متخصص في بناء المهارات فقط، وأتقنها. اكتب حاجتك بالعربية وسأجهزها لك جاهزة للنسخ والتحميل.</div>
+          <div class="fortress-msg fortress-msg-ai">أهلًا بك. أنا متخصص في بناء المهارات فقط، وأتقنها. اكتب المهارة التي تريدها، وسأسألك أسئلة قليلة ذكية — أولها: ستستخدمها في أي أداة؟ Claude أم ChatGPT أم Gemini أم Cursor؟ — لأخصصها لك مضبوطة.</div>
         </div>
                   <div class="fortress-chips" id="fortress-chips">
           <button type="button" data-q="مهارة لكتابة سكريبت فيديو قصير">سكريبت فيديو</button>
