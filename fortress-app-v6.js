@@ -159,6 +159,8 @@
       .fortress-msg{box-shadow:0 6px 18px rgba(0,0,0,.18)}
             .fortress-trending,.fortress-plan-box,.fortress-tools,.fortress-modes,.fortress-examples,.fortress-quota-pill{display:none!important}
       .fortress-chat{min-height:46vh}
+            .fortress-chat{background:transparent;border:0;box-shadow:none;justify-content:center;text-align:center}
+      .fortress-msg-ai{background:transparent;border:0;box-shadow:none;font-size:22px;text-align:center;align-self:center}
       .fortress-plan-box{ margin:12px 0 0; padding:12px 16px; border-radius:16px;
         background:var(--panel); border:1px solid rgba(255,255,255,.09); }
       .fortress-plan-box summary{ cursor:pointer; font-weight:900; color:#cfe8e6; min-height:32px; }
