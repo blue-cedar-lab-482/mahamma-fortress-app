@@ -154,6 +154,9 @@
       .fortress-msg-ai{align-self:flex-start;background:rgba(53,184,176,.14);border:1px solid rgba(53,184,176,.35);border-bottom-left-radius:6px}
       .fortress-msg-user{align-self:flex-end;background:rgba(239,143,46,.18);border:1px solid rgba(239,143,46,.4);border-bottom-right-radius:6px}
             .fortress-chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.fortress-chips button{border:1px solid rgba(53,184,176,.45);background:rgba(53,184,176,.12);color:inherit;border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit}
+      
+      .fortress-chat{min-height:220px;max-height:52vh;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:16px}
+      .fortress-msg{box-shadow:0 6px 18px rgba(0,0,0,.18)}
       .fortress-plan-box{ margin:12px 0 0; padding:12px 16px; border-radius:16px;
         background:var(--panel); border:1px solid rgba(255,255,255,.09); }
       .fortress-plan-box summary{ cursor:pointer; font-weight:900; color:#cfe8e6; min-height:32px; }
