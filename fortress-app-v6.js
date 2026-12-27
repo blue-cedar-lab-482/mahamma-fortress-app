@@ -381,7 +381,7 @@
         </details>
 
         <button class="fortress-submit" id="fortress-submit" type="button">
-          جهّز مهارتي
+          ➤
         </button>
         
 
@@ -626,7 +626,7 @@
       loadQuota();
       state.busy = false;
       submitEl.disabled = false;
-      submitEl.textContent = "جهّز مهارتي";
+      submitEl.textContent = "➤";
     }
   }
 
