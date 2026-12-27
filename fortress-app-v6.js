@@ -540,6 +540,13 @@
   submitEl.addEventListener("click", function(){
     var chatEl=root.querySelector("#fortress-chat");
     if(chatEl && queryEl.value.trim()){ var b=document.createElement("div"); b.className="fortress-msg fortress-msg-user"; b.textContent=queryEl.value.trim(); chatEl.appendChild(b); var t=document.createElement("div"); t.className="fortress-msg fortress-msg-ai"; t.id="fortress-typing"; t.textContent="بيفكر وبيجهز مهارتك…"; chatEl.appendChild(t); chatEl.scrollTop=chatEl.scrollHeight; try{localStorage.setItem("fortress-last-query",queryEl.value.trim());}catch(e){} }
+    var q=queryEl.value.trim();
+    if(/^(مرحب|اهلا|أهلا|سلام|هاي|hi|hello)|ماذا تستطيع|تقدر تعمل|بتعمل ايه|انت مين|من انت/.test(q)){
+      var r=document.createElement("div"); r.className="fortress-msg fortress-msg-ai";
+      r.textContent="أهلًا بك! أنا متخصص في بناء المهارات فقط وأتقنها: أكتب لك مهارة احترافية متكاملة مهيأة للأداة أو التطبيق الذي تستخدمه، وأسألك أسئلة قليلة ذكية لأخصصها لك، ثم نطوّرها معًا حتى تصبح على مقاسك بالملي. ما المهارة التي تحتاجها اليوم؟";
+      var ce=root.querySelector("#fortress-chat"); var tp=root.querySelector("#fortress-typing"); if(tp) tp.remove();
+      ce.appendChild(r); ce.scrollTop=ce.scrollHeight; return;
+    }
     run();
   });
   queryEl.addEventListener("keydown", function (event) {
